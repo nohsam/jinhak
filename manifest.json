@@ -1,0 +1,14 @@
+{
+  "name": "고3 담임 진학 길잡이",
+  "short_name": "진학 길잡이",
+  "description": "고3 담임이 시기별로 할 일과 도움 자료를 알려 주는 앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4e89",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
