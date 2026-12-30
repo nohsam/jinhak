@@ -1,0 +1,372 @@
+[
+ {
+  "date": "20270302",
+  "event": "시업식",
+  "off": false
+ },
+ {
+  "date": "20270325",
+  "event": "3월 전국연합학력평가",
+  "off": false
+ },
+ {
+  "date": "20270427",
+  "event": "1학기 중간고사",
+  "off": false
+ },
+ {
+  "date": "20270428",
+  "event": "1학기 중간고사",
+  "off": false
+ },
+ {
+  "date": "20270429",
+  "event": "1학기 중간고사",
+  "off": false
+ },
+ {
+  "date": "20270430",
+  "event": "1학기 중간고사",
+  "off": false
+ },
+ {
+  "date": "20270505",
+  "event": "어린이날",
+  "off": true
+ },
+ {
+  "date": "20270603",
+  "event": "6월 모의평가",
+  "off": false
+ },
+ {
+  "date": "20270606",
+  "event": "현충일",
+  "off": true
+ },
+ {
+  "date": "20270705",
+  "event": "1학기 기말고사",
+  "off": false
+ },
+ {
+  "date": "20270706",
+  "event": "1학기 기말고사",
+  "off": false
+ },
+ {
+  "date": "20270707",
+  "event": "1학기 기말고사",
+  "off": false
+ },
+ {
+  "date": "20270708",
+  "event": "1학기 기말고사",
+  "off": false
+ },
+ {
+  "date": "20270721",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270722",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270723",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270726",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270727",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270728",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270729",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270730",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270802",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270803",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270804",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270805",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270806",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270809",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270810",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270811",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270812",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270813",
+  "event": "여름방학",
+  "off": true
+ },
+ {
+  "date": "20270816",
+  "event": "개학식",
+  "off": false
+ },
+ {
+  "date": "20270901",
+  "event": "9월 모의평가",
+  "off": false
+ },
+ {
+  "date": "20270914",
+  "event": "추석 연휴",
+  "off": true
+ },
+ {
+  "date": "20270915",
+  "event": "추석 연휴",
+  "off": true
+ },
+ {
+  "date": "20270916",
+  "event": "추석 연휴",
+  "off": true
+ },
+ {
+  "date": "20271005",
+  "event": "2학기 중간고사",
+  "off": false
+ },
+ {
+  "date": "20271006",
+  "event": "2학기 중간고사",
+  "off": false
+ },
+ {
+  "date": "20271007",
+  "event": "2학기 중간고사",
+  "off": false
+ },
+ {
+  "date": "20271008",
+  "event": "2학기 중간고사",
+  "off": false
+ },
+ {
+  "date": "20271019",
+  "event": "10월 전국연합학력평가",
+  "off": false
+ },
+ {
+  "date": "20271118",
+  "event": "대학수학능력시험",
+  "off": true
+ },
+ {
+  "date": "20271213",
+  "event": "2학기 기말고사",
+  "off": false
+ },
+ {
+  "date": "20271214",
+  "event": "2학기 기말고사",
+  "off": false
+ },
+ {
+  "date": "20271215",
+  "event": "2학기 기말고사",
+  "off": false
+ },
+ {
+  "date": "20271216",
+  "event": "2학기 기말고사",
+  "off": false
+ },
+ {
+  "date": "20271224",
+  "event": "방학식",
+  "off": false
+ },
+ {
+  "date": "20271227",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20271228",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20271229",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20271230",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20271231",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280103",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280104",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280105",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280106",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280107",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280110",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280111",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280112",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280113",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280114",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280117",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280118",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280119",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280120",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280121",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280124",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280125",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280126",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280127",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280128",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280131",
+  "event": "겨울방학",
+  "off": true
+ },
+ {
+  "date": "20280210",
+  "event": "졸업식",
+  "off": false
+ }
+]
