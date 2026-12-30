@@ -32,27 +32,21 @@ jobs:
           NEIS_KEY: ${{ secrets.NEIS_KEY }}
           OFFICE_CODE: ${{ vars.OFFICE_CODE }}
           SCHOOL_CODE: ${{ vars.SCHOOL_CODE }}
-          SCHOOL_YEAR: ${{ vars.SCHOOL_YEAR }}
         run: |
           if [ -z "$NEIS_KEY" ] || [ -z "$SCHOOL_CODE" ]; then
             echo "인증키나 학교 코드가 없어 저장소의 예시 학사일정을 그대로 씁니다."
             exit 0
           fi
-          # 학년도: SCHOOL_YEAR 변수가 있으면 그 값, 없으면 오늘 날짜로 정한다 (1~2월은 지난해 학년도)
-          if [ -z "$SCHOOL_YEAR" ]; then
-            Y=$(TZ=Asia/Seoul date +%Y)
-            M=$(TZ=Asia/Seoul date +%-m)
-            if [ "$M" -lt 3 ]; then SCHOOL_YEAR=$((Y - 1)); else SCHOOL_YEAR=$Y; fi
-          fi
-          FROM="${SCHOOL_YEAR}0301"
-          TO="$((SCHOOL_YEAR + 1))0228"
+          # 이번 달 1일부터 1년 뒤까지 받는다. 다음 학년도 일정은 학교가 나이스에 올리는 대로 이어서 들어온다
+          FROM=$(TZ=Asia/Seoul date +%Y%m01)
+          TO=$(TZ=Asia/Seoul date -d "+1 year" +%Y%m%d)
           URL="https://open.neis.go.kr/hub/SchoolSchedule?KEY=${NEIS_KEY}&Type=json&pIndex=1&pSize=1000&ATPT_OFCDC_SC_CODE=${OFFICE_CODE}&SD_SCHUL_CODE=${SCHOOL_CODE}&AA_FROM_YMD=${FROM}&AA_TO_YMD=${TO}"
           FILTER='[.SchoolSchedule[1].row[] | select(.THREE_GRADE_EVENT_YN == "Y" and .EVENT_NM != "토요휴업일") | {date: .AA_YMD, event: .EVENT_NM, off: (.SBTR_DD_SC_NM != "해당없음")}]'
           if curl -fsS "$URL" -o raw.json && jq -e "$FILTER" raw.json > new.json 2>/dev/null; then
             mv new.json data/school.json
             echo "학사일정을 새로 받았습니다: ${FROM} ~ ${TO}, $(jq length data/school.json)건"
           else
-            echo "받아 온 학사일정이 없어 저장소의 예시 학사일정을 그대로 씁니다. (학년도 일정이 아직 안 올라왔거나 코드가 틀렸을 수 있음)"
+            echo "받아 온 학사일정이 없어 저장소의 예시 학사일정을 그대로 씁니다. (학교 코드나 인증키가 틀렸을 수 있음)"
           fi
           rm -f raw.json new.json
 
