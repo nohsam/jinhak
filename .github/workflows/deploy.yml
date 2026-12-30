@@ -1,0 +1,69 @@
+name: 진학 길잡이 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # 4단계에서 아래 두 줄의 맨 앞 #을 지우면 매주 월요일 한국 시간 오전 6시쯤 자동 실행된다.
+  # schedule:
+  #   - cron: "0 21 * * 0"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 저장소 파일 가져오기
+        uses: actions/checkout@v4
+
+      - name: 학사일정 받아 오기
+        env:
+          NEIS_KEY: ${{ secrets.NEIS_KEY }}
+          OFFICE_CODE: ${{ vars.OFFICE_CODE }}
+          SCHOOL_CODE: ${{ vars.SCHOOL_CODE }}
+          SCHOOL_YEAR: ${{ vars.SCHOOL_YEAR }}
+        run: |
+          if [ -z "$NEIS_KEY" ] || [ -z "$SCHOOL_CODE" ]; then
+            echo "인증키나 학교 코드가 없어 저장소의 예시 학사일정을 그대로 씁니다."
+            exit 0
+          fi
+          # 학년도: SCHOOL_YEAR 변수가 있으면 그 값, 없으면 오늘 날짜로 정한다 (1~2월은 지난해 학년도)
+          if [ -z "$SCHOOL_YEAR" ]; then
+            Y=$(TZ=Asia/Seoul date +%Y)
+            M=$(TZ=Asia/Seoul date +%-m)
+            if [ "$M" -lt 3 ]; then SCHOOL_YEAR=$((Y - 1)); else SCHOOL_YEAR=$Y; fi
+          fi
+          FROM="${SCHOOL_YEAR}0301"
+          TO="$((SCHOOL_YEAR + 1))0228"
+          URL="https://open.neis.go.kr/hub/SchoolSchedule?KEY=${NEIS_KEY}&Type=json&pIndex=1&pSize=1000&ATPT_OFCDC_SC_CODE=${OFFICE_CODE}&SD_SCHUL_CODE=${SCHOOL_CODE}&AA_FROM_YMD=${FROM}&AA_TO_YMD=${TO}"
+          FILTER='[.SchoolSchedule[1].row[] | select(.THREE_GRADE_EVENT_YN == "Y" and .EVENT_NM != "토요휴업일") | {date: .AA_YMD, event: .EVENT_NM, off: (.SBTR_DD_SC_NM != "해당없음")}]'
+          if curl -fsS "$URL" -o raw.json && jq -e "$FILTER" raw.json > new.json 2>/dev/null; then
+            mv new.json data/school.json
+            echo "학사일정을 새로 받았습니다: ${FROM} ~ ${TO}, $(jq length data/school.json)건"
+          else
+            echo "받아 온 학사일정이 없어 저장소의 예시 학사일정을 그대로 씁니다. (학년도 일정이 아직 안 올라왔거나 코드가 틀렸을 수 있음)"
+          fi
+          rm -f raw.json new.json
+
+      - name: Pages 설정
+        uses: actions/configure-pages@v5
+
+      - name: 배포할 파일 묶기
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Pages에 배포
+        id: deployment
+        uses: actions/deploy-pages@v5
