@@ -66,7 +66,12 @@
     details.past { opacity: 0.45; }
     summary { cursor: pointer; font-size: 15px; display: flex; gap: 8px; align-items: center; }
     summary .d { color: #5b6b80; min-width: 92px; font-size: 14px; }
-    .school { font-size: 13px; color: #8a96a6; padding: 3px 14px; }
+    /* 학사일정 줄: 할 일 줄과 같은 모양으로 섞어 보여 준다 */
+    .srow { background: #fff; border-radius: 10px; margin-bottom: 6px; padding: 10px 14px; font-size: 15px; display: flex; gap: 8px; align-items: center; color: #33475f; }
+    .srow .d { color: #5b6b80; min-width: 92px; font-size: 14px; }
+    .t-학사 { background: #138d90; }
+    .t-휴일 { background: #c0392b; }
+    .pastBtn { border: 1px solid #c5d2e2; background: #fff; color: #1d4e89; border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
     .empty { text-align: center; color: #6b7c93; padding: 30px 0; }
     /* 예시 데이터를 쓰는 중이라고 알리는 글 */
     .notice { text-align: center; font-size: 13px; color: #b26a00; margin-top: 16px; }
@@ -82,7 +87,8 @@
     <div id="now"></div>
     <h2>앞으로 2주</h2>
     <div id="soon" class="soon"></div>
-    <h2>한 해 일정</h2>
+    <h2>앞으로의 일정</h2>
+    <button id="pastBtn" class="pastBtn" hidden></button>
     <div id="year"></div>
     <p id="notice" class="notice" hidden>예시 데이터</p>
   </main>
@@ -132,6 +138,7 @@
 
     let tasks = [];     // 할 일 목록 (시작일 순서)
     let school = [];    // 학교 학사일정 (4단계에서 채워짐)
+    let showPast = false;   // 지난 일정도 보여 줄지
 
     // 남은 날 글자: 시작 전이면 D-3, 진행 중이면 마감 D-2
     function ddayText(task) {
@@ -191,7 +198,7 @@
           const d = toDate(x.date);
           const last = groups.find((g) => g.event === x.event && daysBetween(g.end, d) <= 3 && daysBetween(g.end, d) >= 0);
           if (last) last.end = d;
-          else groups.push({ event: x.event, start: d, end: d });
+          else groups.push({ event: x.event, start: d, end: d, off: x.off });
         });
       return groups;
     }
@@ -216,17 +223,28 @@
       // 2) 앞으로 2주: 14일 안에 시작하는 것 (위에 이미 나온 것은 빼고)
       const soonBox = document.getElementById("soon");
       const limit = new Date(today.getTime() + 14 * DAY);
-      const soon = tasks.filter((t) => toDate(t.start) > today && toDate(t.start) <= limit && !current.includes(t));
+      // 학사일정도 함께 넣어 날짜순으로 섞는다
+      const groups = groupSchool(school);
+      const soon = tasks.filter((t) => toDate(t.start) > today && toDate(t.start) <= limit && !current.includes(t))
+        .map((t) => ({ date: toDate(t.start), text: t.title, dday: ddayText(t) }))
+        .concat(groups.filter((g) => g.start >= today && g.start <= limit)
+          .map((g) => ({ date: g.start, text: `🏫 ${g.event}`, dday: g.start.getTime() === today.getTime() ? "오늘" : `D-${daysBetween(today, g.start)}` })))
+        .sort((a, b) => a.date - b.date);
       soonBox.innerHTML = soon.length === 0
         ? '<div><span>2주 안에 시작하는 일이 없습니다.</span></div>'
-        : soon.map((t) => `<div><span>${short(toDate(t.start), true)} ${t.title}</span><b>${ddayText(t)}</b></div>`).join("");
+        : soon.map((s) => `<div><span>${short(s.date, true)} ${s.text}</span><b>${s.dday}</b></div>`).join("");
 
-      // 3) 한 해 일정: 할 일과 학사일정을 월별로 섞어 날짜순으로 보여 준다
-      const rows = tasks.map((t) => ({ kind: "task", date: toDate(t.start), task: t }))
-        .concat(groupSchool(school).map((g) => ({ kind: "school", date: g.start, group: g })))
-        .sort((a, b) => a.date - b.date);
+      // 3) 앞으로의 일정: 끝나지 않은 할 일과 학사일정을 월별로 섞어 날짜순으로 보여 준다
+      const allRows = tasks.map((t) => ({ kind: "task", date: toDate(t.start), end: toDate(t.end), task: t }))
+        .concat(groups.map((g) => ({ kind: "school", date: g.start, end: g.end, group: g })))
+        .sort((a, b) => a.date - b.date || (a.kind === "school" ? -1 : 1));
+      const pastCount = allRows.filter((r) => r.end < today).length;
+      const rows = showPast ? allRows : allRows.filter((r) => r.end >= today);
+      const btn = document.getElementById("pastBtn");
+      btn.hidden = pastCount === 0;
+      btn.textContent = showPast ? "지난 일정 숨기기" : `지난 일정 보기 (${pastCount}개)`;
       const yearBox = document.getElementById("year");
-      yearBox.innerHTML = "";
+      yearBox.innerHTML = rows.length === 0 ? '<p class="empty">앞으로의 일정이 없습니다.</p>' : "";
       let lastMonth = "";
       rows.forEach((row) => {
         const month = `${row.date.getFullYear()}년 ${row.date.getMonth() + 1}월`;
@@ -240,9 +258,12 @@
         if (row.kind === "school") {
           const g = row.group;
           const p = document.createElement("div");
-          p.className = "school";
-          const span = g.start.getTime() === g.end.getTime() ? short(g.start) : `${short(g.start)}~${short(g.end)}`;
-          p.textContent = `🏫 ${span} ${g.event}`;
+          p.className = "srow";
+          if (g.end < today) p.style.opacity = "0.45";
+          const span = g.start.getTime() === g.end.getTime() ? short(g.start) : `${short(g.start)} ~ ${short(g.end)}`;
+          const kind = g.off ? "휴일" : "학사";
+          p.innerHTML = `<span class="d">${span}</span><span class="badge t-${kind}">${kind}</span>`;
+          p.append(g.event);
           yearBox.appendChild(p);
           return;
         }
@@ -256,6 +277,9 @@
         yearBox.appendChild(item);
       });
     }
+
+    // 지난 일정 보기/숨기기 버튼
+    document.getElementById("pastBtn").addEventListener("click", () => { showPast = !showPast; render(); });
 
     // 데이터 읽기: tasks.json은 꼭, school.json은 있으면 읽는다
     function load(path) {
